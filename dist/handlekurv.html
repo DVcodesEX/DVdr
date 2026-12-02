@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handlekurv | By Tuva</title>
+<meta name="description" content="Drop by Tuva. Håndheklede vesker, clutcher og mapper i Mini og Stor.">
+<style>
+:root{color-scheme:light;--paper:#faf7f1;--ink:#33251f;--accent:#50172e;--line:#cdbfb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.3em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(100% - clamp(32px,9vw,140px),1240px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;min-height:76px;justify-content:space-between;align-items:center;gap:18px}
+.logo{width:clamp(104px,16vw,145px)}
+.nav-link{font-size:14px;padding-block:12px}
+h1,h2,h3{margin:0;font:400 1em/1.07 Georgia,serif;letter-spacing:-.035em}
+main{padding-block:clamp(30px,6vw,76px)}
+.cart-title{font-size:clamp(38px,7vw,72px);margin-bottom:clamp(24px,5vw,52px)}
+.cart-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:clamp(24px,5vw,60px);align-items:start}
+.cart-layout[hidden]{display:none}
+.cart-items{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cart-item{display:grid;grid-template-columns:clamp(72px,13vw,126px) minmax(0,1fr) auto;gap:clamp(12px,2vw,23px);padding-block:18px;border-bottom:1px solid var(--line);align-items:start}
+.cart-photo{aspect-ratio:1;object-fit:cover;background:#efe6d9}
+.cart-item h2{font-size:clamp(23px,3vw,32px);margin-bottom:5px}
+.cart-item p{font-size:14px;margin:0;color:#69574d}
+.line-price{font-weight:650;white-space:nowrap}
+.item-controls,.cart-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.item-controls label{font-size:14px}
+.item-controls input{width:4.2em;min-height:44px;border:1px solid var(--line);background:white;padding:6px;font:inherit;color:inherit}
+.remove,.dialog-close{min-height:44px;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+.summary{padding:clamp(17px,3vw,32px);background:#f1e8de}
+.summary h2{font-size:28px}
+.total-line{display:flex;justify-content:space-between;gap:10px;margin-block:22px 0}
+.cart-action{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:44px;border:1px solid var(--accent);text-decoration:none}
+.cart-primary{background:var(--accent);color:white}
+.cart-secondary{color:var(--accent)}
+.summary .cart-action{width:100%;margin-top:10px}
+.shipping-copy{color:#69574d;font-size:14px;margin-block:8px 16px}
+dialog{width:min(calc(100% - 32px),440px);padding:28px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#30241e88}
+dialog h2{font-size:32px}
+.dialog-close{display:block;margin-left:auto;font-size:14px}
+@media(max-width:700px){.cart-layout{grid-template-columns:1fr}.nav{min-height:64px}}
+@media(max-width:420px){.cart-item{grid-template-columns:72px minmax(0,1fr)}.line-price{grid-column:2}}
+.shop-nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end;font-size:14px;padding-block:10px}
+@media(max-width:600px){.shop-nav{gap:4px 12px;font-size:13px}}
+</style>
+<link rel="stylesheet" href="handlekurv-teller.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a href="./" aria-label="Forsiden til By Tuva"><img class="logo" src="by-tuva-signatur.webp" alt="By Tuva"></a>
+  <nav class="shop-nav" aria-label="Hovedmeny"><a href="vesker.html">Produkter til salgs</a><a href="heklepakker.html">Heklepakker</a><a href="./#kontakt">Kontakt oss</a><a href="./#nyhetsbrev">Nyhetsbrev</a><a href="handlekurv.html">Handlekurv <span class="cart-count" data-cart-count aria-hidden="true" hidden></span></a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <h1 class="cart-title">Handlekurv</h1>
+ <p id="cart-empty" hidden>Handlekurven er tom. <a href="vesker.html">Se kolleksjonen</a></p>
+ <div class="cart-layout" id="cart-layout" hidden>
+  <ul class="cart-items" id="cart-items" aria-label="Varer i handlekurven"></ul>
+  <aside class="summary" aria-labelledby="summary-title">
+   <h2 id="summary-title">Oppsummering</h2>
+   <p class="total-line"><span>Delsum</span><strong id="cart-total" aria-live="polite"></strong></p>
+   <p class="shipping-copy">Frakt, totalpris og forventet utsending vises i kassen.</p>
+   <a class="cart-action cart-primary" href="kasse.html">Til kassen</a>
+   <a class="cart-action cart-secondary" href="vesker.html">Handle videre</a>
+  </aside>
+ </div>
+ <p id="cart-error" role="status"></p>
+</main>
+<dialog id="cart-confirm" aria-labelledby="cart-confirm-title">
+ <form method="dialog"><button class="dialog-close">Lukk</button></form>
+ <h2 id="cart-confirm-title">Lagt i handlekurven</h2>
+ <p id="cart-confirm-count"></p>
+ <div class="cart-actions">
+  <a class="cart-action cart-secondary" href="vesker.html">Handle videre</a>
+  <a class="cart-action cart-primary" href="kasse.html">Til kassen</a>
+ </div>
+</dialog>
+<script src="handlekurv.js?v=teller"></script>
+<script src="drape.js?v=by-tuva-signatur"></script>
+<script>
+const list = document.getElementById('cart-items');
+const total = document.getElementById('cart-total');
+const error = document.getElementById('cart-error');
+const currency = new Intl.NumberFormat('nb-NO', {style:'currency',currency:'NOK',maximumFractionDigits:0});
+
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
+}
+
+function saveItems(items) {
+  if (!writeCart(items)) {
+    error.textContent = 'Endringen kunne ikke lagres i nettleseren.';
+    return false;
+  }
+  error.textContent = '';
+  return true;
+}
+
+function renderCart() {
+  const items = readCart();
+  list.replaceChildren();
+  for (const item of items) {
+    const [id, size, color, edition] = item.key.split(':');
+    const model = [...drapeModels, ...drapeAccessories].find(entry => entry.id === id);
+    const row = element('li', '', 'cart-item');
+    const image = element('img', '', 'cart-photo');
+    image.src = model ? drapeImage(model, color, 'forfra', size) : 'drape-bilder/kolleksjon-ny.webp';
+    image.alt = '';
+    const details = element('div');
+    const heading = element('h2', item.name);
+    if (model) {
+      const link = element('a', item.name);
+      const variant = new URLSearchParams({storrelse:size,farge:color,utgave:edition || 'ferdig'});
+      link.href = drapePage(model) + '&' + variant;
+      heading.replaceChildren(link);
+    }
+    const controls = element('div', '', 'item-controls');
+    const quantity = element('input');
+    quantity.type = 'number';
+    quantity.min = '1';
+    quantity.step = '1';
+    quantity.value = item.quantity;
+    const label = element('label', 'Antall ');
+    quantity.setAttribute('aria-label', 'Antall ' + item.name + ' ' + item.variant);
+    label.append(quantity);
+    const linePrice = element('strong', currency.format(item.price * item.quantity), 'line-price');
+    quantity.addEventListener('change', () => {
+      if (!Number.isSafeInteger(quantity.valueAsNumber) || quantity.valueAsNumber < 1) {
+        quantity.value = item.quantity;
+        return;
+      }
+      const current = readCart();
+      const entry = current.find(entry => entry.key === item.key);
+      if (!entry) {
+        renderCart();
+        return;
+      }
+      entry.quantity = quantity.valueAsNumber;
+      if (saveItems(current)) {
+        item.quantity = entry.quantity;
+        linePrice.textContent = currency.format(item.price * item.quantity);
+        updateTotals(current);
+      } else {
+        quantity.value = item.quantity;
+      }
+    });
+    const remove = element('button', 'Fjern', 'remove');
+    remove.type = 'button';
+    remove.setAttribute('aria-label', 'Fjern ' + item.name + ' ' + item.variant);
+    remove.addEventListener('click', () => {
+      if (saveItems(readCart().filter(entry => entry.key !== item.key))) {
+        renderCart();
+        (list.querySelector('.remove') || document.querySelector('#cart-empty a')).focus();
+      }
+    });
+    controls.append(label, remove);
+    details.append(heading, element('p', item.variant), element('p', currency.format(item.price) + ' per stk.'), controls);
+    row.append(image, details, linePrice);
+    list.append(row);
+  }
+  updateTotals(items);
+}
+
+function updateTotals(items) {
+  total.textContent = currency.format(items.reduce((sum, item) => sum + item.price * item.quantity, 0));
+  document.getElementById('cart-empty').hidden = items.length > 0;
+  document.getElementById('cart-layout').hidden = items.length === 0;
+}
+
+renderCart();
+window.addEventListener('pageshow', renderCart);
+window.addEventListener('storage', event => {
+  if (event.key === shopCartKey || event.key === null) renderCart();
+});
+const params = new URLSearchParams(location.search);
+if (params.has('lagt-til')) {
+  params.delete('lagt-til');
+  history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
+  const count = readCart().reduce((sum, item) => sum + item.quantity, 0);
+  if (count) {
+    document.getElementById('cart-confirm-count').textContent = 'Du har ' + count + (count === 1 ? ' vare' : ' varer') + ' i handlekurven.';
+    document.getElementById('cart-confirm').showModal();
+  }
+}
+</script>
+</body></html>

@@ -1,0 +1,27 @@
+.newsletter-section,
+.launch-dialog {
+  --newsletter-ink:#33251f;
+  --newsletter-accent:#50172e;
+  --newsletter-paper:#faf7f1;
+  --newsletter-line:#b9a89c;
+  color:var(--newsletter-ink);
+}
+.newsletter-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(18px,5vw,72px);align-items:center;margin-bottom:clamp(36px,7vw,80px);padding:clamp(22px,5vw,58px);background:#f1e8de}
+.newsletter-section h2,.launch-dialog h2{font:400 clamp(30px,4vw,52px)/1.04 Georgia,serif;letter-spacing:-.035em;margin:8px 0 14px}
+.newsletter-label{font-size:14px;font-weight:650;margin:0;color:var(--newsletter-accent)}
+.newsletter-form label{display:grid;gap:6px;font-size:14px;font-weight:600;border:0;padding:0;cursor:default}
+.newsletter-fields{display:flex;flex-wrap:wrap;align-items:end;gap:9px}
+.newsletter-fields label{flex:1 1 170px}
+.newsletter-fields input{font:inherit;font-size:16px;min-height:48px;min-width:0;width:100%;padding:0 12px;border:1px solid var(--newsletter-line);background:#fffdf9;color:var(--newsletter-ink);border-radius:0}
+.newsletter-action{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;background:var(--newsletter-accent);color:white;border:1px solid var(--newsletter-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.newsletter-form :focus-visible,.launch-dialog :focus-visible,.newsletter-action:focus-visible{outline:2px solid var(--newsletter-accent);outline-offset:3px}
+.newsletter-note,.newsletter-result{margin:10px 0 0;color:#65564b;font-size:14px}
+.newsletter-result:empty{display:none}
+.launch-dialog{width:min(calc(100% - 30px),760px);max-height:calc(100dvh - 30px);padding:0;border:1px solid var(--newsletter-line);background:var(--newsletter-paper)}
+.launch-dialog::backdrop{background:#30241e88}
+.launch-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.launch-photo{width:100%;height:100%;object-fit:cover;object-position:42% center;background:#e5d9ca}
+.launch-content{padding:clamp(21px,4vw,36px)}
+.launch-content > p:not(.newsletter-label){margin:0 0 18px}
+.launch-close{display:block;margin:0 0 14px auto;min-height:44px;padding:4px 8px;border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:620px){.newsletter-section,.launch-layout{grid-template-columns:1fr}.launch-photo{max-height:145px;aspect-ratio:3/1}.launch-content{padding-top:10px}}

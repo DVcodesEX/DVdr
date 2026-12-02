@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betalingsstatus | By Tuva</title>
+<meta name="description" content="Drop by Tuva. Håndheklede vesker, clutcher og mapper i Mini og Stor.">
+<style>
+:root{color-scheme:light;--paper:#faf7f1;--ink:#33251f;--accent:#50172e;--line:#cdbfb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.3em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(100% - clamp(32px,9vw,140px),1240px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;min-height:76px;justify-content:space-between;align-items:center;gap:18px}
+.logo{width:clamp(104px,16vw,145px)}
+.nav-link{font-size:14px;padding-block:12px}
+h1,h2,h3{margin:0;font:400 1em/1.07 Georgia,serif;letter-spacing:-.035em}
+main{padding-block:clamp(28px,6vw,72px)}
+.back{display:inline-block;margin-bottom:16px;font-size:14px}
+.checkout-title{font-size:clamp(44px,7vw,76px);margin-bottom:clamp(20px,4vw,40px)}
+.checkout-layout{max-width:720px;margin-inline:auto}
+.checkout-layout .panel{margin-bottom:18px}
+.submit:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+.panel{position:relative;padding:clamp(18px,3vw,32px);background:#fffdf9;border:1px solid var(--line)}
+.panel h2,.summary h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+.submit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.summary{background:#f1e8de;padding:clamp(18px,3vw,30px)}
+.order-items{list-style:none;padding:0;margin:0}
+.order-item{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:11px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.order-item img{aspect-ratio:1;object-fit:cover;background:#e5d9ca}
+.order-item strong{font-size:14px;overflow-wrap:anywhere}
+.order-item span{display:block;color:#69574d;font-size:13px}
+.order-item .line-total{white-space:nowrap}
+.totals{margin:17px 0 0}
+.totals div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.totals dd{margin:0;text-align:right}
+.totals .grand-total{margin-top:9px;padding-top:12px;border-top:1px solid var(--line);font-weight:650;font-size:18px}
+.test-note{font-size:14px;color:#69574d;margin:14px 0}
+.submit{width:100%;min-height:48px;border:1px solid var(--accent);background:var(--accent);color:white;font:inherit;font-weight:600;cursor:pointer;padding:10px 18px}
+@media(max-width:700px){.checkout-layout{grid-template-columns:1fr}.nav{min-height:64px}}
+.shop-nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end;font-size:14px;padding-block:10px}
+@media(max-width:600px){.shop-nav{gap:4px 12px;font-size:13px}}
+</style>
+<link rel="stylesheet" href="handlekurv-teller.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a href="./" aria-label="Forsiden til By Tuva"><img class="logo" src="by-tuva-signatur.webp" alt="By Tuva"></a>
+  <nav class="shop-nav" aria-label="Hovedmeny"><a href="vesker.html">Produkter til salgs</a><a href="heklepakker.html">Heklepakker</a><a href="./#kontakt">Kontakt oss</a><a href="./#nyhetsbrev">Nyhetsbrev</a><a href="handlekurv.html">Handlekurv <span class="cart-count" data-cart-count aria-hidden="true" hidden></span></a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="panel checkout-layout" aria-labelledby="payment-title">
+  <h1 class="checkout-title" id="payment-title">Betalingsstatus</h1>
+  <p id="payment-result" role="status">Kontrollerer betalingen …</p>
+  <p><a href="vesker.html">Se kolleksjonen</a> · <a href="handlekurv.html">Til handlekurven</a></p>
+ </section>
+</main>
+<script src="handlekurv.js?v=teller"></script>
+<script src="stripe-return.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drop by Tuva</title>
+<style>
+:root{color-scheme:light;--cream:#faf7f1;--ink:#30241e;--wine:#4a252c;--line:#b9a99b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1210px;margin:auto;padding-inline:clamp(18px,5vw,68px)}
+header{border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{width:136px;display:block}a{color:inherit;text-underline-offset:4px}
+main{padding-block:30px 55px}h1,h2{font:400 clamp(38px,7vw,90px)/1 Georgia;margin:0 0 18px;letter-spacing:-.045em}
+h2{font-size:clamp(28px,5vw,50px);margin-bottom:8px}
+.collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 52px}
+.collection a{display:block;text-decoration:none}
+.collection-variants{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}.collection-variants a{text-decoration:underline}.collection a:hover h2{text-decoration:underline}
+.product-image{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f0ebe3}
+.collection h2{font-size:clamp(26px,4vw,44px);margin:9px 0 3px}
+.collection p{margin:0;font-size:14px}
+@media(max-width:480px){.collection{gap:12px}}
+.shop-nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end;font-size:14px;padding-block:10px}
+@media(max-width:600px){.shop-nav{gap:4px 12px;font-size:13px}}
+.collection-signature{display:inline-block;vertical-align:-.05em;width:1.85em;height:auto}
+</style>
+<link rel="stylesheet" href="handlekurv-teller.css">
+<link rel="stylesheet" href="nyhetsbrev.css">
+</head>
+<body>
+<header><div class="wrap"><a href="./"><img class="logo" src="by-tuva-signatur.webp" alt="By Tuva"></a><nav class="shop-nav" aria-label="Hovedmeny"><a href="vesker.html">Produkter til salgs</a><a href="heklepakker.html">Heklepakker</a><a href="./#kontakt">Kontakt oss</a><a href="./#nyhetsbrev">Nyhetsbrev</a><a href="handlekurv.html">Handlekurv <span class="cart-count" data-cart-count aria-hidden="true" hidden></span></a></nav></div></header>
+<main class="wrap">
+<h1>Drop <img class="collection-signature" src="by-tuva-signatur.webp" width="556" height="193" alt="by Tuva"></h1>
+<p>Tre modeller i Mini og Stor, hver i fem farger. Heklet bomull, myke folder og champagnefarget silkefôr.</p>
+<div id="collection" class="collection"></div>
+<h2>Tilbehør</h2>
+<div id="accessories" class="collection"></div>
+</main>
+<script src="drape.js?v=by-tuva-signatur"></script>
+<script>
+const collection=document.getElementById('collection');
+for(const family of drapeFamilies){
+ const isMappe=family.length>1;
+ const model=family.at(-1);
+ const link=document.createElement('a');
+ link.href=drapePage(model);
+ const picture=document.createElement('img');
+ picture.className='product-image';
+ picture.src=drapePairImage(family);
+ picture.alt='';
+ const heading=document.createElement('h2');
+ heading.textContent=isMappe?'Drop-mappe':model.name;
+ const sub=document.createElement('p');
+ sub.textContent=(model.sizes||isMappe?'Mini og stor · ':'')+'Fem farger';
+ const price=document.createElement('p');
+ price.textContent=drapeFamilyPrices(family);
+ link.append(picture,heading,sub,price);
+ const card=document.createElement('article');
+ card.append(link);
+ if(isMappe){
+  const variants=document.createElement('div');
+  variants.className='collection-variants';
+  for(const [index,variant] of family.entries()){
+   const option=document.createElement('a');
+   option.href=drapePage(variant);
+   option.textContent=index===0?'Mini · Sminkepung':'Stor · Toalettmappe';
+   variants.append(option);
+  }
+  card.append(variants);
+ }
+ collection.append(card);
+}
+
+for(const model of drapeAccessories){
+ const link=document.createElement('a');
+ link.href=drapePage(model);
+ const picture=document.createElement('img');
+ picture.className='product-image';
+ picture.src=model.photo;
+ picture.alt='';
+ const name=document.createElement('h2');
+ name.textContent=model.name;
+ const price=document.createElement('p');
+ price.textContent=drapePrice(model);
+ link.append(picture,name,price);
+ document.getElementById('accessories').append(link);
+}
+</script>
+<script src="handlekurv.js?v=teller"></script>
+<script src="butikk-kontakt.js?v=kontakt"></script>
+<script src="nyhetsbrev.js?v=drop-by-tuva"></script>
+</body>
+</html>

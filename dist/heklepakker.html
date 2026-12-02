@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heklepakker | By Tuva</title>
+<meta name="description" content="Drop by Tuva. Håndheklede vesker, clutcher og mapper i Mini og Stor.">
+<style>
+:root{color-scheme:light;--paper:#faf7f1;--ink:#33251f;--accent:#50172e;--line:#cdbfb1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.3em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.wrap{width:min(100% - clamp(32px,9vw,140px),1240px);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;min-height:76px;justify-content:space-between;align-items:center;gap:18px}
+.logo{width:clamp(104px,16vw,145px)}
+.nav-link{font-size:14px;padding-block:12px}
+h1,h2,h3{margin:0;font:400 1em/1.07 Georgia,serif;letter-spacing:-.035em}
+.hero{padding-top:clamp(26px,6vw,76px)}
+.hero h1{font-size:clamp(41px,8vw,108px);text-align:center;margin-bottom:clamp(18px,4vw,40px)}
+.hero-image{display:block;background:#e3d1be}
+.hero-image img{aspect-ratio:1842/854}
+.catalog{padding-block:clamp(36px,7vw,80px)}
+.accessories{padding-top:0}
+.catalog h2{font-size:clamp(28px,4vw,45px);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,34px)}
+.card{display:block;text-decoration:none;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.frame{display:grid;place-items:center;overflow:hidden;aspect-ratio:1;background:#f1e8dc}
+.frame img{width:100%;height:100%;object-fit:contain}
+.card h3{font-size:clamp(25px,3.3vw,40px);margin-top:13px}
+.card:hover h3{text-decoration:underline;text-underline-offset:.2em}
+footer{border-top:1px solid var(--line);font-size:14px;padding-block:20px}
+@media(max-width:600px){
+ .nav{min-height:64px}
+ .grid{grid-template-columns:1fr;gap:24px}
+ .frame{aspect-ratio:5/4}
+ .catalog h2{margin-bottom:15px}
+}
+.shop-nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end;font-size:14px;padding-block:10px}
+@media(max-width:600px){.shop-nav{gap:4px 12px;font-size:13px}}
+</style>
+<link rel="stylesheet" href="handlekurv-teller.css">
+<link rel="stylesheet" href="nyhetsbrev.css">
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a href="./" aria-label="Forsiden til By Tuva"><img class="logo" src="by-tuva-signatur.webp" alt="By Tuva"></a>
+  <nav class="shop-nav" aria-label="Hovedmeny"><a href="vesker.html">Produkter til salgs</a><a href="heklepakker.html">Heklepakker</a><a href="./#kontakt">Kontakt oss</a><a href="./#nyhetsbrev">Nyhetsbrev</a><a href="handlekurv.html">Handlekurv <span class="cart-count" data-cart-count aria-hidden="true" hidden></span></a></nav>
+ </div>
+</header>
+<main class="wrap catalog">
+<h1>Heklepakker</h1>
+<p>Hekle din egen Drop. Velg modell, størrelse og farge.</p>
+<div class="grid"><a class="card" href="veske.html?modell=drape&amp;utgave=pakke"><span class="frame"><img src="drape-bilder/par-veske.webp" alt=""></span><h3>Drop-veske</h3><p>Mini 649 kr · Stor 849 kr</p></a><a class="card" href="veske.html?modell=drape-clutch&amp;utgave=pakke"><span class="frame"><img src="drape-bilder/par-clutch.webp" alt=""></span><h3>Drop-clutch</h3><p>Mini 399 kr · Stor 499 kr</p></a><a class="card" href="veske.html?modell=drape-toalettmappe&amp;utgave=pakke"><span class="frame"><img src="drape-bilder/par-mappe.webp" alt=""></span><h3>Drop-mappe</h3><p>Mini 349 kr · Stor 449 kr</p></a></div></main><footer><div class="wrap">By Tuva</div></footer><script src="handlekurv.js?v=teller"></script>
+<script src="butikk-kontakt.js?v=kontakt"></script>
+<script src="nyhetsbrev.js?v=drop-by-tuva"></script>
+</body></html>

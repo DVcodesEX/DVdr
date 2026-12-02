@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hverdagsvesker | By Tuva</title>
+<style>
+:root{color-scheme:light;--cream:#faf7f1;--ink:#30241e;--wine:#4a252c;--line:#b9a99b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{max-width:1210px;margin:auto;padding-inline:clamp(18px,5vw,68px)}
+header{border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;justify-content:space-between;align-items:center}
+.logo{width:136px;display:block}a{color:inherit;text-underline-offset:4px}
+main{padding-block:32px 56px}.product{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,5vw,62px)}
+h1,h2{font:400 clamp(34px,6vw,74px)/1 Georgia;margin:0 0 12px;letter-spacing:-.045em}h2{font-size:clamp(25px,4vw,45px)}
+figure{margin:0;min-width:0}.photo{aspect-ratio:1;background:#f0ebe3 var(--photo) var(--angle,0%) center/var(--tiles,300%) auto no-repeat}
+figcaption,.note{font-size:14px;margin-top:8px}fieldset{border:0;padding:0;margin:18px 0;min-width:0}legend{font-weight:650;padding:0;margin-bottom:6px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:7px 10px;cursor:pointer}
+label:has(input:checked){border-color:var(--wine);background:#eee7db;box-shadow:inset 0 0 0 1px var(--wine)}
+input{accent-color:var(--wine);margin:0}.swatch{width:1em;height:1em;border-radius:50%;background:var(--color);border:1px solid #84695d}
+@media(max-width:690px){.product{grid-template-columns:1fr}.product .info{grid-row:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./"><img class="logo" src="by-tuva-signatur.webp" alt="By Tuva"></a><a href="vesker.html">Drop by Tuva</a></div></header>
+<main class="wrap">
+<div class="product">
+<figure>
+<div class="photo" id="product-photo" role="img"></div>
+<figcaption id="image-caption">Designillustrasjon</figcaption>
+<fieldset><legend>Bildevisning</legend><div class="choices" id="angles">
+<label><input type="radio" name="angle" value="0" checked>Forfra</label>
+<label><input type="radio" name="angle" value="50">Skrått fra siden</label>
+<label><input type="radio" name="angle" value="100">Ovenfra</label>
+<label><input type="radio" name="angle" value="hand">I hånden</label>
+</div></fieldset>
+</figure>
+<section class="info">
+<h1 id="name"></h1><p id="description"></p>
+<form id="variants">
+<fieldset><legend>Størrelse</legend><div class="choices">
+<label><input type="radio" name="size" value="Mini" checked>Mini</label>
+<label><input type="radio" name="size" value="Stor">Stor</label>
+</div></fieldset>
+<fieldset><legend>Farge</legend><div class="choices" id="colors"></div></fieldset>
+</form>
+<p class="note">Planlagte varianter. Salget åpner senere.</p>
+</section>
+</div>
+</main>
+<script src="veskekolleksjon.js"></script>
+<script>
+const model=models.find(item=>item.id===new URLSearchParams(location.search).get('modell'))||models[0];
+const byId=id=>document.getElementById(id);
+document.title=model.name+' | By Tuva';
+byId('name').textContent=model.name;
+byId('description').textContent=model.description;
+const photo=byId('product-photo');
+byId('angles').addEventListener('change',updateAngle);
+function updateAngle(){
+ const angle=byId('angles').querySelector(':checked');
+ const chosenColor=form.elements.color.value;
+ if(angle.value==='hand'){
+  const size=form.elements.size.value;
+  photo.style.setProperty('--photo','url("'+model.id+'-storrelser.webp")');
+  photo.style.setProperty('--tiles','200%');
+  photo.style.setProperty('--angle',size==='Mini'?'0%':'100%');
+  photo.setAttribute('aria-label',model.name+' '+size.toLowerCase()+' i '+model.imageColor.toLowerCase()+', holdt i hånden');
+  byId('image-caption').textContent=size+' i hånden · Størrelsesillustrasjon i '+model.imageColor.toLowerCase()+'.';
+  return;
+ }
+ const colorIndex=colors.findIndex(([name])=>name===chosenColor);
+ const isColorPreview=angle.value==='0' && chosenColor!==model.imageColor;
+ const displayedColor=isColorPreview?chosenColor:model.imageColor;
+ photo.style.setProperty('--photo','url("'+model.id+(isColorPreview?'-farger.webp':'-vinkler.webp')+'")');
+ photo.style.setProperty('--tiles',isColorPreview?'500%':'300%');
+ photo.style.setProperty('--angle',(isColorPreview?colorIndex*25:angle.value)+'%');
+ photo.setAttribute('aria-label',model.name+' i '+displayedColor.toLowerCase()+' · '+angle.parentElement.textContent.trim().toLowerCase());
+ byId('image-caption').textContent=chosenColor!==displayedColor
+  ? 'Denne vinkelen vises i '+displayedColor.toLowerCase()+'. Velg Forfra for å se '+chosenColor.toLowerCase()+'.'
+  : 'Designillustrasjon i '+displayedColor.toLowerCase()+'.';
+}
+for(const [name,color] of colors){
+ const label=document.createElement('label');
+ const input=document.createElement('input');
+ input.type='radio';input.name='color';input.value=name;input.checked=name===model.imageColor;
+ const swatch=document.createElement('span');swatch.className='swatch';swatch.style.setProperty('--color',color);
+ label.append(input,swatch,name);byId('colors').append(label);
+}
+const form=byId('variants');
+form.addEventListener('click',event=>{
+ if(event.target.name==='size'){
+  byId('angles').querySelector('input[value="hand"]').checked=true;
+  updateAngle();
+ }
+});
+form.addEventListener('change',event=>{
+ if(event.target.name==='size'){
+  byId('angles').querySelector('input[value="hand"]').checked=true;
+  updateAngle();
+ }else if(event.target.name==='color'){
+  byId('angles').querySelector('input[value="0"]').checked=true;
+  updateAngle();
+ }
+});
+updateAngle();
+</script>
+</body>
+</html>
